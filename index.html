@@ -18,6 +18,11 @@
 <meta property="og:image:height" content="630" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23142D5C'/%3E%3Ccircle cx='16' cy='14' r='5' fill='%23F36B16'/%3E%3Cpath d='M5 25h22' stroke='%235BB847' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <!--
+  솔라온텍(SOLARONTEC) 홈페이지 v33 — 용량별 설치 규격·평수(#size-guide)와 한전 서류 접수 필요 서류 12종(#docs)을
+    메인에서 빼고 전용 팝업(#m-size-guide · #m-docs)으로 옮겼습니다. #cases 하단 알약 버튼 2개(📐 용량별 설치 크기 · 평수 보기 /
+    📋 한전 서류 접수 필요 서류 보기) · 지붕부착형·옥상형·주차장 캐노피형 팝업 하단 링크 · 푸터 링크에서 열립니다.
+    도면·수치·12개 항목·문구는 그대로이고, 상담 폼 수신 메일을 solarontech25@gmail.com 으로 바꿨습니다.
+    #promo 배경은 흰색으로 되돌렸습니다.
   솔라온텍(SOLARONTEC) 홈페이지 v32 — 카카오톡·네이버·SNS 공유용 대표 썸네일(OpenGraph og:image)을
     넣었습니다. assets/og-share.jpg(1200×630)를 og:type·og:url·og:title·og:description·og:image
     (가로·세로 크기 포함) 태그로 연결했습니다. 화면·문구·가격·사진은 v31과 같습니다.
@@ -65,7 +70,7 @@
   · 완성형 정적 사이트입니다. 이 폴더(solarontec-site)를 그대로 웹호스팅에 올리면 동작합니다.
   · 이미지: assets/ (로고 · 시공 사진 · 제품 사진 27종)
   · 글꼴: Pretendard (호스팅에서 웹폰트를 쓰려면 아래 주석 위치에 @font-face 규칙을 추가하세요)
-  · 상담 폼: formsubmit.co 로 ohw790113@gmail.com 에 실제 발송됩니다(첫 전송 때 메일로 온 확인 링크를 한 번 눌러야 합니다).
+  · 상담 폼: formsubmit.co 로 solarontech25@gmail.com 에 실제 발송됩니다(첫 전송 때 메일로 온 확인 링크를 한 번 눌러야 합니다).
   · 사업자 정보: 사업자등록증명(2026. 4. 20. 발급) 기준.
   · 통신판매업신고번호: 제2026-경북상주-0060호 (2026. 4. 9. 신고, 경상북도 상주시)
   · 네이버 채널 3곳: 스마트스토어 · 톡톡 1:1 상담(talk.naver.com/ct/weidxyo) · 블로그
@@ -315,7 +320,7 @@ section{ scroll-margin-top:64px; }
 #menu{ background:var(--white); }
 #menu .wrap{ max-width:1140px; }
 #cases{ background:var(--gray-50); }
-#promo{ background:var(--gray-50); }
+#promo{ background:var(--white); }
 .sec-head{ text-align:center; max-width:760px; margin:0 auto; }
 .sec-head h2{
   margin-top:12px;
@@ -485,6 +490,19 @@ section{ scroll-margin-top:64px; }
 }
 .cf-links .case-more:hover{ border-color:rgba(0,0,0,.18); background:var(--gray-50); color:var(--ink); }
 .cf-links .case-more::after{ font-size:14px; color:var(--ink-3); }
+/* v33 — #cases 하단 바로가기 알약 2개 (설치 규격 · 한전 서류) */
+.guide-bar{ display:flex; flex-direction:column; align-items:stretch; gap:10px; max-width:420px; margin:26px auto 0; }
+@media (min-width:620px){ .guide-bar{ flex-direction:row; justify-content:center; max-width:none; } }
+.guide-pill{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:46px; padding:0 20px; border:1px solid var(--hair); border-radius:var(--r-btn);
+  background:var(--white); color:var(--ink); font:inherit; font-size:13.5px; font-weight:600; letter-spacing:-.015em;
+  cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,.03);
+  transition:border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+.guide-pill:hover{ border-color:rgba(0,0,0,.18); background:var(--gray-50); }
+.guide-pill:active{ transform:scale(.99); }
+.guide-pill .gp-ic{ font-size:15px; line-height:1; }
 @media (hover:hover){
   .case-item:hover{ transform:translateY(-3px); box-shadow:0 20px 36px -28px rgba(0,0,0,.45); }
 }
@@ -733,10 +751,8 @@ body{ padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom)); }
 .fab:hover{ transform:translateY(-2px); box-shadow:0 16px 36px -16px rgba(0,0,0,.36); }
 @media (prefers-reduced-motion:reduce){ .fab{ transition:none; } }
 
-/* ============ 8-D. 용량별 설치 규격 (v29) ============ */
-#size-guide{ background:var(--white); padding-bottom:84px; }
-@media (min-width:760px){ #size-guide{ padding-bottom:100px; } }
-.sg-grid{ display:grid; gap:16px; margin-top:38px; }
+/* ============ 8-D. 용량별 설치 규격 (v29) — v33 팝업(#m-size-guide) ============ */
+.sg-grid{ display:grid; gap:16px; margin-top:22px; }
 @media (min-width:700px){ .sg-grid{ grid-template-columns:repeat(2,1fr); gap:20px; } }
 .sg-card{
   display:flex; flex-direction:column; min-width:0;
@@ -781,8 +797,7 @@ body{ padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom)); }
 }
 .sg-specs dd small{ margin-left:1px; font-size:10.5px; font-weight:500; color:var(--ink-3); }
 .sg-note{ margin:24px auto 0; max-width:720px; font-size:12px; line-height:1.72; color:var(--ink-3); text-align:center; }
-.sg-cta{ display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:26px; text-align:center; }
-.sg-cta span{ font-size:12px; line-height:1.6; color:var(--ink-3); letter-spacing:-.01em; }
+.sg-cta-note{ margin:14px auto 0; text-align:center; font-size:12px; line-height:1.6; color:var(--ink-3); letter-spacing:-.01em; }
 @media (min-width:700px){
   .sg-card{ padding:24px 24px 18px; }
   .sg-kw{ font-size:32px; }
@@ -1254,16 +1269,11 @@ body{ padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom)); }
 .pb-note{ margin-top:9px; font-size:11.5px; line-height:1.55; color:var(--ink-2); }
 .pb-copy-sm{ display:inline-flex; align-items:center; margin-top:9px; vertical-align:middle; background:#fff; }
 
-/* -- 한전 서류 접수 대행 시 필요 서류 (#docs) -- */
-.docs{ background:var(--white); padding:0 0 72px; }
-@media (min-width:760px){ .docs{ padding:0 0 96px; } }
+/* -- 한전 서류 접수 대행 시 필요 서류 (v30 #docs → v33 팝업 #m-docs) -- */
+#m-docs .docs-card{ margin-top:14px; }
 .docs-card{ border:1px solid var(--hair-soft); border-radius:24px; background:var(--gray-50); padding:26px 18px 22px; }
-@media (min-width:760px){ .docs-card{ padding:34px 34px 30px; } }
-.docs-head{ max-width:660px; }
-.docs-head h2{ margin-top:10px; font-size:clamp(20px,3vw,28px); line-height:1.26; font-weight:700; letter-spacing:-.025em; text-wrap:balance; }
-.docs-head h2 em{ font-style:normal; color:var(--ink-2); }
-.docs-head p{ margin-top:10px; font-size:13.5px; line-height:1.62; color:var(--ink-2); }
-.docs-sheet{ margin-top:20px; background:#fff; border-radius:18px; padding:2px 16px; }
+@media (min-width:760px){ .docs-card{ padding:30px 28px 26px; } }
+.docs-sheet{ margin-top:0; background:#fff; border-radius:18px; padding:2px 16px; }
 @media (min-width:760px){ .docs-sheet{ padding:4px 24px; } }
 .docs-list{ margin:0; padding:0; list-style:none; }
 .docs-list li{
@@ -1613,133 +1623,14 @@ body{ padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom)); }
       <span>전국 시공팀 · <b>인천 · 이천 · 평택 · 청주 · 대전 · 상주 · 김천 · 대구</b></span>
       <span>※ 일부 사진은 이해를 돕기 위해 AI로 보정한 이미지입니다.</span>
     </div>
-  </div>
-</section>
 
-<!-- ================= 용량별 설치 규격 (v29) ================= -->
-<section class="sec" id="size-guide">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="label">Size Guide</span>
-      <h2><span class="hl">용량별 설치 크기.</span> <span class="dim">지붕에 필요한 면적.</span></h2>
-      <p>한화큐셀 645W 양면모듈을 패널 간격 20mm로 배치했을 때의 설치 크기와 필요 면적입니다. 지붕부착형·옥상형·주차장 캐노피형 모두 같은 규격으로 설계합니다.</p>
-    </div>
-
-    <div class="sg-grid">
-      <article class="sg-card">
-        <div class="sg-head">
-          <div class="sg-head-txt">
-            <h3 class="sg-kw">3<span>kW</span></h3>
-            <p class="sg-form">645W × 5장 · 1줄 배치</p>
-          </div>
-          <span class="sg-badge"><span class="sg-badge-row"><b>4.44</b> 평</span></span>
-        </div>
-        <div class="sg-draw">
-          <svg class="sg-svg" viewBox="0 0 352 223.4" role="img" aria-label="가로 5,850mm 세로 2,465mm 설치 도면"><defs>
-      <pattern id="sgCellA" width="6" height="6" patternUnits="userSpaceOnUse">
-        <rect width="6" height="6" fill="#0E2A5A"/>
-        <path d="M0 .6H6M.6 0V6" stroke="#3E79BD" stroke-width=".7" opacity=".45"/>
-      </pattern>
-      <linearGradient id="sgGlossA" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/>
-        <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".02"/>
-        <stop offset="1" stop-color="#000000" stop-opacity=".10"/>
-      </linearGradient>
-    </defs><rect x="14.4" y="30.0" width="58.2" height="126.4" rx="1.6" fill="#C8D4E6"/><rect x="15.5" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgCellA)"/><rect x="15.5" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgGlossA)"/><rect x="73.7" y="30.0" width="58.2" height="126.4" rx="1.6" fill="#C8D4E6"/><rect x="74.8" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgCellA)"/><rect x="74.8" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgGlossA)"/><rect x="132.9" y="30.0" width="58.2" height="126.4" rx="1.6" fill="#C8D4E6"/><rect x="134.0" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgCellA)"/><rect x="134.0" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgGlossA)"/><rect x="192.1" y="30.0" width="58.2" height="126.4" rx="1.6" fill="#C8D4E6"/><rect x="193.2" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgCellA)"/><rect x="193.2" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgGlossA)"/><rect x="251.4" y="30.0" width="58.2" height="126.4" rx="1.6" fill="#C8D4E6"/><rect x="252.5" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgCellA)"/><rect x="252.5" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgGlossA)"/><text class="sg-dim-t" x="43.5" y="21.0" text-anchor="middle">645W</text><path d="M251.4 156.4V175.4M251.4 171.4H309.6M309.6 156.4V175.4" class="sg-dim"/><text class="sg-dim-t" x="280.5" y="186.4" text-anchor="middle">1135</text><path d="M12.0 197.4H312.0M12.0 193.4V201.4M312.0 193.4V201.4" class="sg-dim"/><text class="sg-dim-t" x="162.0" y="212.4" text-anchor="middle">5850</text><path d="M322.0 30.0H330.0M326.0 30.0V156.4M322.0 156.4H330.0" class="sg-dim"/><text class="sg-dim-t" x="340.0" y="93.2" text-anchor="middle" transform="rotate(-90 340.0 93.2)">2465</text></svg>
-        </div>
-        <dl class="sg-specs">
-          <div><dt>가로</dt><dd>5,850 <small>mm</small></dd></div>
-          <div><dt>세로</dt><dd>2,465 <small>mm</small></dd></div>
-        </dl>
-      </article>
-      <article class="sg-card">
-        <div class="sg-head">
-          <div class="sg-head-txt">
-            <h3 class="sg-kw">5<span>kW</span></h3>
-            <p class="sg-form">645W × 8장 · 1줄 가로형</p>
-          </div>
-          <span class="sg-badge"><span class="sg-badge-row"><b>7.1</b> 평</span></span>
-        </div>
-        <div class="sg-draw">
-          <svg class="sg-svg" viewBox="0 0 352 150.0" role="img" aria-label="가로 9,360mm 세로 2,465mm 설치 도면"><defs>
-      <pattern id="sgCellB" width="6" height="6" patternUnits="userSpaceOnUse">
-        <rect width="6" height="6" fill="#0E2A5A"/>
-        <path d="M0 .6H6M.6 0V6" stroke="#3E79BD" stroke-width=".7" opacity=".45"/>
-      </pattern>
-      <linearGradient id="sgGlossB" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/>
-        <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".02"/>
-        <stop offset="1" stop-color="#000000" stop-opacity=".10"/>
-      </linearGradient>
-    </defs><rect x="14.2" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="15.3" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="15.3" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="51.3" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="52.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="52.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="88.3" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="89.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="89.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="125.3" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="126.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="126.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="162.3" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="163.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="163.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="199.3" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="200.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="200.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="236.4" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="237.5" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="237.5" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="273.4" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="274.5" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="274.5" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><text class="sg-dim-t" x="32.4" y="21.0" text-anchor="middle">645W</text><path d="M12.0 124.0H312.0M12.0 120.0V128.0M312.0 120.0V128.0" class="sg-dim"/><text class="sg-dim-t" x="162.0" y="139.0" text-anchor="middle">9360</text><path d="M322.0 30.0H330.0M326.0 30.0V109.0M322.0 109.0H330.0" class="sg-dim"/><text class="sg-dim-t" x="340.0" y="69.5" text-anchor="middle" transform="rotate(-90 340.0 69.5)">2465</text></svg>
-        </div>
-        <dl class="sg-specs">
-          <div><dt>가로</dt><dd>9,360 <small>mm</small></dd></div>
-          <div><dt>세로</dt><dd>2,465 <small>mm</small></dd></div>
-        </dl>
-      </article>
-      <article class="sg-card">
-        <div class="sg-head">
-          <div class="sg-head-txt">
-            <h3 class="sg-kw">5<span>kW</span></h3>
-            <p class="sg-form">645W × 8장 · 2줄 4×2 배치</p>
-          </div>
-          <span class="sg-badge"><span class="sg-badge-row"><b>4.59</b> 평</span></span>
-        </div>
-        <div class="sg-draw">
-          <svg class="sg-svg" viewBox="0 0 352 374.0" role="img" aria-label="가로 4,680mm 세로 4,930mm 설치 도면"><defs>
-      <pattern id="sgCellC" width="6" height="6" patternUnits="userSpaceOnUse">
-        <rect width="6" height="6" fill="#0E2A5A"/>
-        <path d="M0 .6H6M.6 0V6" stroke="#3E79BD" stroke-width=".7" opacity=".45"/>
-      </pattern>
-      <linearGradient id="sgGlossC" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/>
-        <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".02"/>
-        <stop offset="1" stop-color="#000000" stop-opacity=".10"/>
-      </linearGradient>
-    </defs><rect x="14.6" y="17.0" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="15.7" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="15.7" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="88.6" y="17.0" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="89.7" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="89.7" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="162.6" y="17.0" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="163.7" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="163.7" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="236.7" y="17.0" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="237.8" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="237.8" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="14.6" y="175.7" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="15.7" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="15.7" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="88.6" y="175.7" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="89.7" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="89.7" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="162.6" y="175.7" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="163.7" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="163.7" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="236.7" y="175.7" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="237.8" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="237.8" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><path d="M12.0 348.0H312.0M12.0 344.0V352.0M312.0 344.0V352.0" class="sg-dim"/><text class="sg-dim-t" x="162.0" y="363.0" text-anchor="middle">4680</text><path d="M322.0 17.0H330.0M326.0 17.0V333.0M322.0 333.0H330.0" class="sg-dim"/><text class="sg-dim-t" x="340.0" y="175.0" text-anchor="middle" transform="rotate(-90 340.0 175.0)">4930</text></svg>
-        </div>
-        <dl class="sg-specs">
-          <div><dt>가로</dt><dd>4,680 <small>mm</small></dd></div>
-          <div><dt>세로</dt><dd>4,930 <small>mm</small></dd></div>
-        </dl>
-      </article>
-      <article class="sg-card">
-        <div class="sg-head">
-          <div class="sg-head-txt">
-            <h3 class="sg-kw">6<span>kW</span></h3>
-            <p class="sg-form">645W × 10장 · 2줄 5×2 배치</p>
-          </div>
-          <span class="sg-badge"><span class="sg-badge-row"><b>8.72</b> 평</span><small>약 6.45kW</small></span>
-        </div>
-        <div class="sg-draw">
-          <svg class="sg-svg" viewBox="0 0 352 323.8" role="img" aria-label="가로 5,850mm 세로 4,930mm 설치 도면"><defs>
-      <pattern id="sgCellD" width="6" height="6" patternUnits="userSpaceOnUse">
-        <rect width="6" height="6" fill="#0E2A5A"/>
-        <path d="M0 .6H6M.6 0V6" stroke="#3E79BD" stroke-width=".7" opacity=".45"/>
-      </pattern>
-      <linearGradient id="sgGlossD" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/>
-        <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".02"/>
-        <stop offset="1" stop-color="#000000" stop-opacity=".10"/>
-      </linearGradient>
-    </defs><rect x="14.4" y="30.0" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="15.5" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="15.5" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="73.7" y="30.0" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="74.8" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="74.8" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="132.9" y="30.0" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="134.0" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="134.0" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="192.1" y="30.0" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="193.2" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="193.2" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="251.4" y="30.0" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="252.5" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="252.5" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="14.4" y="156.9" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="15.5" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="15.5" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="73.7" y="156.9" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="74.8" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="74.8" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="132.9" y="156.9" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="134.0" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="134.0" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="192.1" y="156.9" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="193.2" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="193.2" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="251.4" y="156.9" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="252.5" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="252.5" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><text class="sg-dim-t" x="43.5" y="21.0" text-anchor="middle">645W</text><path d="M12.0 297.8H312.0M12.0 293.8V301.8M312.0 293.8V301.8" class="sg-dim"/><text class="sg-dim-t" x="162.0" y="312.8" text-anchor="middle">5850</text><path d="M322.0 30.0H330.0M326.0 30.0V282.8M322.0 282.8H330.0" class="sg-dim"/><text class="sg-dim-t" x="340.0" y="156.4" text-anchor="middle" transform="rotate(-90 340.0 156.4)">4930</text></svg>
-        </div>
-        <dl class="sg-specs">
-          <div><dt>가로</dt><dd>5,850 <small>mm</small></dd></div>
-          <div><dt>세로</dt><dd>4,930 <small>mm</small></dd></div>
-        </dl>
-      </article>
-    </div>
-
-    <p class="sg-note">※ 한화큐셀 645W 양면모듈 · 패널 폭 1,135mm · 패널 간격 20mm 기준입니다. 지붕 구조와 고정 방식에 따라 필요 면적이 조금 늘어날 수 있으며, 평수는 솔라온텍 안내 기준입니다.</p>
-
-    <div class="sg-cta">
-      <a class="btn btn-primary" href="#consult">내 지붕에 맞는 용량 상담받기</a>
-      <span>지붕 사진과 전기요금 고지서만 있으면 필요 면적과 배치를 바로 확인해 드립니다.</span>
+    <div class="guide-bar" aria-label="설치 규격 · 한전 서류 보기">
+      <button class="guide-pill" type="button" data-open="size-guide"><span class="gp-ic" aria-hidden="true">📐</span>용량별 설치 크기 · 평수 보기</button>
+      <button class="guide-pill" type="button" data-open="docs"><span class="gp-ic" aria-hidden="true">📋</span>한전 서류 접수 필요 서류 보기</button>
     </div>
   </div>
 </section>
+
 
 <!-- ================= 홍보 영상 ================= -->
 <section class="sec" id="promo">
@@ -1920,42 +1811,6 @@ body{ padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom)); }
   </div>
 </section>
 
-<!-- ================= 한전 서류 접수 대행 시 필요 서류 ================= -->
-<section class="docs" id="docs">
-  <div class="wrap">
-    <div class="docs-card">
-      <div class="docs-head">
-        <span class="label">Documents</span>
-        <h2>한전 서류 접수 대행 시 <em>필요 서류</em></h2>
-        <p>시공 전에 아래 정보와 서류를 준비해 주시면 한전 접수와 일정이 빨라집니다. 준비가 어려우시면 상담 때 함께 안내드립니다.</p>
-      </div>
-
-      <div class="docs-sheet">
-        <ol class="docs-list">
-          <li><span class="docs-num">1</span><span><b>한전계량기 등록 명의</b></span></li>
-          <li><span class="docs-num">2</span><span><b>주민등록증 앞면사진</b></span></li>
-          <li><span class="docs-num">3</span><span><b>계량기 앞면사진</b></span></li>
-          <li><span class="docs-num">4</span><span><b>시공주소</b></span></li>
-          <li><span class="docs-num">5</span><span><b>연락처</b></span></li>
-          <li><span class="docs-num">6</span><span><b>계약전력</b></span></li>
-          <li><span class="docs-num">7</span><span><b>계약종별</b> <span class="docs-sub">(증설일 경우)</span></span></li>
-          <li><span class="docs-num">8</span><span><b>고객번호</b></span></li>
-          <li><span class="docs-num">9</span><span><b>계량기번호</b> <span class="docs-sub">(단상 · 삼상)</span></span></li>
-          <li><span class="docs-num">10</span><span><b>시공용량</b></span></li>
-          <li><span class="docs-num">11</span><span><b>증설</b> <span class="docs-sub">(O / X 표기)</span></span></li>
-          <li><span class="docs-num">12</span><span><b>상계 또는 용량검토</b></span></li>
-        </ol>
-      </div>
-
-      <p class="docs-callout">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14.5 3.5V8H19"/><path d="M9 12.5h6"/><path d="M9 16h6"/></svg>
-        <span><em>***</em> 한전요금납부 청구서 참고</span>
-      </p>
-
-      <p class="docs-note">사진은 휴대전화로 찍어 카카오톡·네이버 톡톡으로 보내주시면 됩니다. 받은 정보는 한전 신청 목적으로만 사용합니다.</p>
-    </div>
-  </div>
-</section>
 </main>
 
 <!-- ================= 푸터 ================= -->
@@ -1986,8 +1841,8 @@ body{ padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom)); }
       <a href="https://talk.naver.com/ct/weidxyo" target="_blank" rel="noopener">네이버 톡톡 상담</a>
       <a href="https://open.kakao.com/o/sxt4yS1i" target="_blank" rel="noopener">카카오톡 오픈채팅 상담</a>
       <a href="https://m.blog.naver.com/ohw790113" target="_blank" rel="noopener">네이버 블로그</a>
-      <a href="#size-guide">설치 규격 · 필요 면적</a>
-      <a href="#docs">한전 서류 접수 대행 안내</a>
+      <a href="#size-guide" data-open="size-guide">설치 규격 · 필요 면적</a>
+      <a href="#docs" data-open="docs">한전 서류 접수 대행 안내</a>
       <a href="#consult">상담 신청</a>
     </div>
 
@@ -2429,7 +2284,7 @@ body{ padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom)); }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
         <span>지붕 상태·면적·향에 따라 설치 가능 여부와 금액이 달라지며, 위 금액은 조건에 따른 시작가입니다. 다른 형태의 시공 사례는 <a href="#cases" style="color:inherit;font-weight:800">전국 시공 사례</a>에서 보실 수 있습니다.</span>
       </p>
-      <a class="m-size-link" href="#size-guide">
+      <a class="m-size-link" href="#size-guide" data-open="size-guide">
         <span class="m-size-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V4.5A1.5 1.5 0 0 1 4.5 3H8M21 8V4.5A1.5 1.5 0 0 0 19.5 3H16M3 16v3.5A1.5 1.5 0 0 0 4.5 21H8M21 16v3.5a1.5 1.5 0 0 1-1.5 1.5H16"/></svg>
         </span>
@@ -2440,6 +2295,186 @@ body{ padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom)); }
     <div class="modal-foot">
       <a class="btn btn-primary" href="#consult" data-consult data-type="roof-5">무료 견적 신청</a>
       <a class="btn btn-line" href="tel:050713072346">전화 상담</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 팝업 2-1 · 용량별 설치 규격 (v33) ================= -->
+<div class="modal" id="m-size-guide" role="dialog" aria-modal="true" aria-labelledby="m-size-guide-t" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div>
+        <span class="modal-kicker">Size Guide</span>
+        <h2 id="m-size-guide-t">용량별 설치 크기 · 지붕에 필요한 면적</h2>
+      </div>
+      <button class="modal-x" type="button" data-close aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="m-lead">한화큐셀 645W 양면모듈을 패널 간격 20mm로 배치했을 때의 설치 크기와 필요 면적입니다. 지붕부착형·옥상형·주차장 캐노피형 모두 같은 규격으로 설계합니다.</p>
+
+      <div class="sg-grid">
+        <article class="sg-card">
+          <div class="sg-head">
+            <div class="sg-head-txt">
+              <h3 class="sg-kw">3<span>kW</span></h3>
+              <p class="sg-form">645W × 5장 · 1줄 배치</p>
+            </div>
+            <span class="sg-badge"><span class="sg-badge-row"><b>4.44</b> 평</span></span>
+          </div>
+          <div class="sg-draw">
+            <svg class="sg-svg" viewBox="0 0 352 223.4" role="img" aria-label="가로 5,850mm 세로 2,465mm 설치 도면"><defs>
+        <pattern id="sgCellA" width="6" height="6" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#0E2A5A"/>
+          <path d="M0 .6H6M.6 0V6" stroke="#3E79BD" stroke-width=".7" opacity=".45"/>
+        </pattern>
+        <linearGradient id="sgGlossA" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/>
+          <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".02"/>
+          <stop offset="1" stop-color="#000000" stop-opacity=".10"/>
+        </linearGradient>
+      </defs><rect x="14.4" y="30.0" width="58.2" height="126.4" rx="1.6" fill="#C8D4E6"/><rect x="15.5" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgCellA)"/><rect x="15.5" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgGlossA)"/><rect x="73.7" y="30.0" width="58.2" height="126.4" rx="1.6" fill="#C8D4E6"/><rect x="74.8" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgCellA)"/><rect x="74.8" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgGlossA)"/><rect x="132.9" y="30.0" width="58.2" height="126.4" rx="1.6" fill="#C8D4E6"/><rect x="134.0" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgCellA)"/><rect x="134.0" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgGlossA)"/><rect x="192.1" y="30.0" width="58.2" height="126.4" rx="1.6" fill="#C8D4E6"/><rect x="193.2" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgCellA)"/><rect x="193.2" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgGlossA)"/><rect x="251.4" y="30.0" width="58.2" height="126.4" rx="1.6" fill="#C8D4E6"/><rect x="252.5" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgCellA)"/><rect x="252.5" y="31.1" width="56.0" height="124.2" rx="1.1" fill="url(#sgGlossA)"/><text class="sg-dim-t" x="43.5" y="21.0" text-anchor="middle">645W</text><path d="M251.4 156.4V175.4M251.4 171.4H309.6M309.6 156.4V175.4" class="sg-dim"/><text class="sg-dim-t" x="280.5" y="186.4" text-anchor="middle">1135</text><path d="M12.0 197.4H312.0M12.0 193.4V201.4M312.0 193.4V201.4" class="sg-dim"/><text class="sg-dim-t" x="162.0" y="212.4" text-anchor="middle">5850</text><path d="M322.0 30.0H330.0M326.0 30.0V156.4M322.0 156.4H330.0" class="sg-dim"/><text class="sg-dim-t" x="340.0" y="93.2" text-anchor="middle" transform="rotate(-90 340.0 93.2)">2465</text></svg>
+          </div>
+          <dl class="sg-specs">
+            <div><dt>가로</dt><dd>5,850 <small>mm</small></dd></div>
+            <div><dt>세로</dt><dd>2,465 <small>mm</small></dd></div>
+          </dl>
+        </article>
+        <article class="sg-card">
+          <div class="sg-head">
+            <div class="sg-head-txt">
+              <h3 class="sg-kw">5<span>kW</span></h3>
+              <p class="sg-form">645W × 8장 · 1줄 가로형</p>
+            </div>
+            <span class="sg-badge"><span class="sg-badge-row"><b>7.1</b> 평</span></span>
+          </div>
+          <div class="sg-draw">
+            <svg class="sg-svg" viewBox="0 0 352 150.0" role="img" aria-label="가로 9,360mm 세로 2,465mm 설치 도면"><defs>
+        <pattern id="sgCellB" width="6" height="6" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#0E2A5A"/>
+          <path d="M0 .6H6M.6 0V6" stroke="#3E79BD" stroke-width=".7" opacity=".45"/>
+        </pattern>
+        <linearGradient id="sgGlossB" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/>
+          <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".02"/>
+          <stop offset="1" stop-color="#000000" stop-opacity=".10"/>
+        </linearGradient>
+      </defs><rect x="14.2" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="15.3" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="15.3" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="51.3" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="52.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="52.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="88.3" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="89.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="89.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="125.3" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="126.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="126.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="162.3" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="163.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="163.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="199.3" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="200.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="200.4" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="236.4" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="237.5" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="237.5" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><rect x="273.4" y="30.0" width="36.4" height="79.0" rx="1.6" fill="#C8D4E6"/><rect x="274.5" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgCellB)"/><rect x="274.5" y="31.1" width="34.2" height="76.8" rx="1.1" fill="url(#sgGlossB)"/><text class="sg-dim-t" x="32.4" y="21.0" text-anchor="middle">645W</text><path d="M12.0 124.0H312.0M12.0 120.0V128.0M312.0 120.0V128.0" class="sg-dim"/><text class="sg-dim-t" x="162.0" y="139.0" text-anchor="middle">9360</text><path d="M322.0 30.0H330.0M326.0 30.0V109.0M322.0 109.0H330.0" class="sg-dim"/><text class="sg-dim-t" x="340.0" y="69.5" text-anchor="middle" transform="rotate(-90 340.0 69.5)">2465</text></svg>
+          </div>
+          <dl class="sg-specs">
+            <div><dt>가로</dt><dd>9,360 <small>mm</small></dd></div>
+            <div><dt>세로</dt><dd>2,465 <small>mm</small></dd></div>
+          </dl>
+        </article>
+        <article class="sg-card">
+          <div class="sg-head">
+            <div class="sg-head-txt">
+              <h3 class="sg-kw">5<span>kW</span></h3>
+              <p class="sg-form">645W × 8장 · 2줄 4×2 배치</p>
+            </div>
+            <span class="sg-badge"><span class="sg-badge-row"><b>4.59</b> 평</span></span>
+          </div>
+          <div class="sg-draw">
+            <svg class="sg-svg" viewBox="0 0 352 374.0" role="img" aria-label="가로 4,680mm 세로 4,930mm 설치 도면"><defs>
+        <pattern id="sgCellC" width="6" height="6" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#0E2A5A"/>
+          <path d="M0 .6H6M.6 0V6" stroke="#3E79BD" stroke-width=".7" opacity=".45"/>
+        </pattern>
+        <linearGradient id="sgGlossC" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/>
+          <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".02"/>
+          <stop offset="1" stop-color="#000000" stop-opacity=".10"/>
+        </linearGradient>
+      </defs><rect x="14.6" y="17.0" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="15.7" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="15.7" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="88.6" y="17.0" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="89.7" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="89.7" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="162.6" y="17.0" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="163.7" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="163.7" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="236.7" y="17.0" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="237.8" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="237.8" y="18.1" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="14.6" y="175.7" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="15.7" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="15.7" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="88.6" y="175.7" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="89.7" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="89.7" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="162.6" y="175.7" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="163.7" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="163.7" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><rect x="236.7" y="175.7" width="72.8" height="157.4" rx="1.6" fill="#C8D4E6"/><rect x="237.8" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgCellC)"/><rect x="237.8" y="176.8" width="70.6" height="155.2" rx="1.1" fill="url(#sgGlossC)"/><path d="M12.0 348.0H312.0M12.0 344.0V352.0M312.0 344.0V352.0" class="sg-dim"/><text class="sg-dim-t" x="162.0" y="363.0" text-anchor="middle">4680</text><path d="M322.0 17.0H330.0M326.0 17.0V333.0M322.0 333.0H330.0" class="sg-dim"/><text class="sg-dim-t" x="340.0" y="175.0" text-anchor="middle" transform="rotate(-90 340.0 175.0)">4930</text></svg>
+          </div>
+          <dl class="sg-specs">
+            <div><dt>가로</dt><dd>4,680 <small>mm</small></dd></div>
+            <div><dt>세로</dt><dd>4,930 <small>mm</small></dd></div>
+          </dl>
+        </article>
+        <article class="sg-card">
+          <div class="sg-head">
+            <div class="sg-head-txt">
+              <h3 class="sg-kw">6<span>kW</span></h3>
+              <p class="sg-form">645W × 10장 · 2줄 5×2 배치</p>
+            </div>
+            <span class="sg-badge"><span class="sg-badge-row"><b>8.72</b> 평</span><small>약 6.45kW</small></span>
+          </div>
+          <div class="sg-draw">
+            <svg class="sg-svg" viewBox="0 0 352 323.8" role="img" aria-label="가로 5,850mm 세로 4,930mm 설치 도면"><defs>
+        <pattern id="sgCellD" width="6" height="6" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#0E2A5A"/>
+          <path d="M0 .6H6M.6 0V6" stroke="#3E79BD" stroke-width=".7" opacity=".45"/>
+        </pattern>
+        <linearGradient id="sgGlossD" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/>
+          <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".02"/>
+          <stop offset="1" stop-color="#000000" stop-opacity=".10"/>
+        </linearGradient>
+      </defs><rect x="14.4" y="30.0" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="15.5" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="15.5" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="73.7" y="30.0" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="74.8" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="74.8" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="132.9" y="30.0" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="134.0" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="134.0" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="192.1" y="30.0" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="193.2" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="193.2" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="251.4" y="30.0" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="252.5" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="252.5" y="31.1" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="14.4" y="156.9" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="15.5" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="15.5" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="73.7" y="156.9" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="74.8" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="74.8" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="132.9" y="156.9" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="134.0" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="134.0" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="192.1" y="156.9" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="193.2" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="193.2" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><rect x="251.4" y="156.9" width="58.2" height="125.9" rx="1.6" fill="#C8D4E6"/><rect x="252.5" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgCellD)"/><rect x="252.5" y="158.0" width="56.0" height="123.7" rx="1.1" fill="url(#sgGlossD)"/><text class="sg-dim-t" x="43.5" y="21.0" text-anchor="middle">645W</text><path d="M12.0 297.8H312.0M12.0 293.8V301.8M312.0 293.8V301.8" class="sg-dim"/><text class="sg-dim-t" x="162.0" y="312.8" text-anchor="middle">5850</text><path d="M322.0 30.0H330.0M326.0 30.0V282.8M322.0 282.8H330.0" class="sg-dim"/><text class="sg-dim-t" x="340.0" y="156.4" text-anchor="middle" transform="rotate(-90 340.0 156.4)">4930</text></svg>
+          </div>
+          <dl class="sg-specs">
+            <div><dt>가로</dt><dd>5,850 <small>mm</small></dd></div>
+            <div><dt>세로</dt><dd>4,930 <small>mm</small></dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <p class="sg-note">※ 한화큐셀 645W 양면모듈 · 패널 폭 1,135mm · 패널 간격 20mm 기준입니다. 지붕 구조와 고정 방식에 따라 필요 면적이 조금 늘어날 수 있으며, 평수는 솔라온텍 안내 기준입니다.</p>
+
+      <p class="sg-cta-note">지붕 사진과 전기요금 고지서만 있으면 필요 면적과 배치를 바로 확인해 드립니다.</p>
+    </div>
+    <div class="modal-foot">
+      <a class="btn btn-primary" href="#consult">내 지붕에 맞는 용량 상담받기</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 팝업 2-2 · 한전 서류 접수 대행 시 필요 서류 (v33) ================= -->
+<div class="modal" id="m-docs" role="dialog" aria-modal="true" aria-labelledby="m-docs-t" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div>
+        <span class="modal-kicker">Documents</span>
+        <h2 id="m-docs-t">한전 서류 접수 대행 시 필요 서류</h2>
+      </div>
+      <button class="modal-x" type="button" data-close aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="m-lead">시공 전에 아래 정보와 서류를 준비해 주시면 한전 접수와 일정이 빨라집니다. 준비가 어려우시면 상담 때 함께 안내드립니다.</p>
+      <div class="docs-card">
+        <div class="docs-sheet">
+          <ol class="docs-list">
+            <li><span class="docs-num">1</span><span><b>한전계량기 등록 명의</b></span></li>
+            <li><span class="docs-num">2</span><span><b>주민등록증 앞면사진</b></span></li>
+            <li><span class="docs-num">3</span><span><b>계량기 앞면사진</b></span></li>
+            <li><span class="docs-num">4</span><span><b>시공주소</b></span></li>
+            <li><span class="docs-num">5</span><span><b>연락처</b></span></li>
+            <li><span class="docs-num">6</span><span><b>계약전력</b></span></li>
+            <li><span class="docs-num">7</span><span><b>계약종별</b> <span class="docs-sub">(증설일 경우)</span></span></li>
+            <li><span class="docs-num">8</span><span><b>고객번호</b></span></li>
+            <li><span class="docs-num">9</span><span><b>계량기번호</b> <span class="docs-sub">(단상 · 삼상)</span></span></li>
+            <li><span class="docs-num">10</span><span><b>시공용량</b></span></li>
+            <li><span class="docs-num">11</span><span><b>증설</b> <span class="docs-sub">(O / X 표기)</span></span></li>
+            <li><span class="docs-num">12</span><span><b>상계 또는 용량검토</b></span></li>
+          </ol>
+        </div>
+
+        <p class="docs-callout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14.5 3.5V8H19"/><path d="M9 12.5h6"/><path d="M9 16h6"/></svg>
+          <span><em>***</em> 한전요금납부 청구서 참고</span>
+        </p>
+
+        <p class="docs-note">사진은 휴대전화로 찍어 카카오톡·네이버 톡톡으로 보내주시면 됩니다. 받은 정보는 한전 신청 목적으로만 사용합니다.</p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-navy" type="button" data-close>확인</button>
     </div>
   </div>
 </div>
@@ -2533,7 +2568,7 @@ body{ padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom)); }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
         <span>옥상 구조·층수·자재 운반 여건에 따라 금액이 달라지며, 위 금액은 조건에 따른 시작가입니다. 옥상 구조물과 시공이 포함된 금액입니다.</span>
       </p>
-      <a class="m-size-link" href="#size-guide">
+      <a class="m-size-link" href="#size-guide" data-open="size-guide">
         <span class="m-size-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V4.5A1.5 1.5 0 0 1 4.5 3H8M21 8V4.5A1.5 1.5 0 0 0 19.5 3H16M3 16v3.5A1.5 1.5 0 0 0 4.5 21H8M21 16v3.5a1.5 1.5 0 0 1-1.5 1.5H16"/></svg>
         </span>
@@ -2635,7 +2670,7 @@ body{ padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom)); }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
         <span>캐노피 구조물과 시공이 포함된 시작가이며, 지반·포장 상태와 기둥 간격에 따라 금액이 달라집니다. 전기차 충전기를 함께 설치하시면 배선 공사를 한 번에 진행합니다.</span>
       </p>
-      <a class="m-size-link" href="#size-guide">
+      <a class="m-size-link" href="#size-guide" data-open="size-guide">
         <span class="m-size-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V4.5A1.5 1.5 0 0 1 4.5 3H8M21 8V4.5A1.5 1.5 0 0 0 19.5 3H16M3 16v3.5A1.5 1.5 0 0 0 4.5 21H8M21 16v3.5a1.5 1.5 0 0 1-1.5 1.5H16"/></svg>
         </span>
@@ -3317,7 +3352,7 @@ body{ padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom)); }
     var opener = e.target.closest('[data-open]');
     if (opener) {
       var name = opener.getAttribute('data-open');
-      if (name === 'privacy') { e.preventDefault(); }
+      if (name === 'privacy' || name === 'size-guide' || name === 'docs') { e.preventDefault(); }
       showModal(modalById(name), opener);
       return;
     }
@@ -3410,7 +3445,7 @@ body{ padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom)); }
      FORM_ENDPOINT 는 formsubmit.co 주소입니다. 받은 메일에서 _subject·type·name·tel·area·msg 로 읽으시면 됩니다.
      첫 신청이 들어오면 formsubmit.co 가 보내는 확인 메일의 링크를 한 번 눌러야 그 뒤로 계속 전달됩니다.
      ============================================================ */
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/ohw790113@gmail.com';
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/solarontech25@gmail.com';
   var form = document.getElementById('consultForm');
   var result = document.getElementById('formResult');
 
